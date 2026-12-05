@@ -28,7 +28,7 @@ interface TPP {
   phase: "AM" | "PM";
   setHours: (i: number) => void;
   setMinutes: (i: number) => void;
-  setPhase: (i: any) => void;
+  setPhase: (i: string) => void;
   visible: boolean;
   setVisible: (i: boolean) => void;
 }
