@@ -81,22 +81,18 @@ export function TypewriterEffect({ text, speed = 80, margin, alignment, color, c
     }, [text, speed]);
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            Animated.loop(
-                Animated.sequence([
-                    Animated.spring(scale, {
-                        toValue: 1,
-                        useNativeDriver: true
-                    }),
-                    Animated.spring(scale, {
-                        toValue: 0,
-                        useNativeDriver: true
-                    }),
-                ])
-            ).start();
-        }, 120);
-
-        return () => clearInterval(interval);
+        Animated.loop(
+            Animated.sequence([
+                Animated.spring(scale, {
+                    toValue: 1,
+                    useNativeDriver: true
+                }),
+                Animated.spring(scale, {
+                    toValue: 0,
+                    useNativeDriver: true
+                }),
+            ])
+        ).start();
     }, []);
 
     return (
