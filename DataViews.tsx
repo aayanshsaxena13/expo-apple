@@ -1,4 +1,4 @@
-import { Dimensions, FlexAlignType, View, FlatList, useColorScheme } from "react-native";
+import { Dimensions, View, FlatList, useColorScheme } from "react-native";
 import { ReactNode } from "react";
 import { Paragraph } from "./RichText";
 import { themes } from "./constants/themes";
@@ -6,7 +6,7 @@ import { themes } from "./constants/themes";
 type ListProps<ITEM> = {
   data: ITEM[];
   renderItem: (i: ITEM) => ReactNode;
-  alignment?: FlexAlignType;
+  alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
   margin?: number;
   color?: string;
 };
@@ -44,7 +44,7 @@ export function List<ITEM extends Object>({ data, renderItem, alignment, margin,
   );
 };
 
-export function Table<T extends Object>({ data, margin, alignment, color }: { data: T[], margin?: number, alignment?: FlexAlignType; color?: string; }) {
+export function Table<T extends Object>({ data, margin, alignment, color }: { data: T[], margin?: number, alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined; color?: string; }) {
   if (data?.length === 0) return;
   const keys = Object.keys(data[0]);
   const colorScheme = useColorScheme();

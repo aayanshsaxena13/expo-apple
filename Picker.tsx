@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
 import * as Haptics from "expo-haptics";
 import { useRef, useState } from "react";
-import { Animated, FlexAlignType, Pressable, ScrollView, View } from "react-native";
+import { Animated, Pressable, ScrollView, ScrollViewInstance, View } from "react-native";
 import { GlassButton } from "./Button";
 import { themes } from "./constants/themes";
 import Menu from "./Menu";
@@ -15,7 +15,7 @@ export default function Picker(props: {
     options: string[];
     setOption: (i: string) => void;
     margin?: number;
-    alignment?: FlexAlignType;
+    alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     variant: "segmented" | "menu" | "wheel";
     option: string;
     wheelWidth?: number;
@@ -23,7 +23,7 @@ export default function Picker(props: {
     const scale = useRef(new Animated.Value(1)).current;
     const [visible, setVisible] = useState<boolean>(false);
     const left = useRef(new Animated.Value(0)).current;
-    const wheelRef = useRef<ScrollView>(null);
+    const wheelRef = useRef<ScrollViewInstance | null>(null);
     const wheelWidth = props.wheelWidth ?? 240;
 
     return (

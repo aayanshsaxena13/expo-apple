@@ -9,3 +9,4 @@ This is a UI library built with React Native, Expo, and TypeScript.
 5. react-native-svg installed
 6. expo-glass-effect installed
 7. expo-haptics installed
+8. expo-blur installed

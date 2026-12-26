@@ -1,4 +1,4 @@
-import { FlexAlignType, Pressable, Animated, Dimensions } from "react-native";
+import { Pressable, Animated, Dimensions } from "react-native";
 import { Paragraph } from "./RichText";
 import { JSX, useRef } from "react";
 import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
@@ -12,7 +12,7 @@ export function Button(props: {
     children?: string;
     color?: string;
     margin?: number;
-    alignment?: FlexAlignType;
+    alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     secondaryColor?: string;
     variant?: "regular" | "capsule",
 }) {
@@ -49,7 +49,7 @@ export function GlassButton(props: {
     onPress?: () => void;
     children?: JSX.Element;
     margin?: number;
-    alignment?: FlexAlignType;
+    alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     variant: "regular" | "toolbar";
     color?: string;
 }) {
@@ -73,78 +73,81 @@ export function GlassButton(props: {
     return (
         <>
             {supportsGlass && props.variant === "regular" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <GlassView style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 12,
-                        backgroundColor: props?.color
-                    }} glassEffectStyle={"regular"}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
-                            {props.children}
-                        </Pressable>
-                    </GlassView>
-                </Animated.View>
-            }
-            {!supportsGlass && props.variant === "regular" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <BlurView intensity={16} style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 12,
-                        overflow: 'hidden',
-                        borderColor: 'rgba(59, 59, 59, 0.5)',
-                        borderWidth: dim.width < 450 ? 1.6 : 3.2,
-                        backgroundColor: props?.color
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
                     }}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                        <GlassView style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 12,
+                            backgroundColor: props?.color
+                        }} glassEffectStyle={"regular"}>
                             {props.children}
-                        </Pressable>
-                    </BlurView>
-                </Animated.View>
+                        </GlassView>
+                    </Animated.View >
+                </Pressable>
             }
-            {supportsGlass && props.variant === "toolbar" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <GlassView style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 999,
-                        backgroundColor: props?.color
-                    }} glassEffectStyle={"regular"}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+            {
+                !supportsGlass && props.variant === "regular" &&
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
+                    }}>
+                        <BlurView intensity={16} style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 12,
+                            overflow: 'hidden',
+                            borderColor: 'rgba(59, 59, 59, 0.5)',
+                            borderWidth: dim.width < 450 ? 1.6 : 3.2,
+                            backgroundColor: props?.color
+                        }}>
                             {props.children}
-                        </Pressable>
-                    </GlassView>
-                </Animated.View>
+                        </BlurView>
+                    </Animated.View>
+                </Pressable>
             }
-            {!supportsGlass && props.variant === "toolbar" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <BlurView style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 999,
-                        overflow: 'hidden',
-                        borderColor: 'rgba(59, 59, 59, 0.5)',
-                        borderWidth: dim.width < 450 ? 1.6 : 3.2,
-                        backgroundColor: props?.color
-                    }} intensity={16}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+            {
+                supportsGlass && props.variant === "toolbar" &&
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
+                    }}>
+                        <GlassView style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 999,
+                            backgroundColor: props?.color
+                        }} glassEffectStyle={"regular"}>
                             {props.children}
-                        </Pressable>
-                    </BlurView>
-                </Animated.View>
+                        </GlassView>
+                    </Animated.View >
+                </Pressable >
+            }
+            {
+                !supportsGlass && props.variant === "toolbar" &&
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
+                    }}>
+                        <BlurView style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 999,
+                            overflow: 'hidden',
+                            borderColor: 'rgba(59, 59, 59, 0.5)',
+                            borderWidth: dim.width < 450 ? 1.6 : 3.2,
+                            backgroundColor: props?.color
+                        }} intensity={16}>
+                            {props.children}
+                        </BlurView>
+                    </Animated.View>
+                </Pressable>
             }
         </>
     )

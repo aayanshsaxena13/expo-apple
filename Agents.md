@@ -261,11 +261,11 @@ export default function BottomSheet(props: {
 
 # components/Bubble.tsx
 ```tsx
-import { FlexAlignType, View } from "react-native";
+import { View } from "react-native";
 import { Paragraph } from "./RichText";
 import { themes } from "./constants/themes";
 
-export default function Bubble({ children, margin, alignment, color }: { children?: string; margin?: number; alignment?: FlexAlignType; color?: string; }) {
+export default function Bubble({ children, margin, alignment, color }: { children?: string; margin?: number; alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined; color?: string; }) {
     return (
         <View style={{
             alignSelf: alignment,
@@ -284,7 +284,7 @@ export default function Bubble({ children, margin, alignment, color }: { childre
 
 # components/Button.tsx
 ```tsx
-import { FlexAlignType, Pressable, Animated, Dimensions } from "react-native";
+import { Pressable, Animated, Dimensions } from "react-native";
 import { Paragraph } from "./RichText";
 import { JSX, useRef } from "react";
 import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
@@ -298,7 +298,7 @@ export function Button(props: {
     children?: string;
     color?: string;
     margin?: number;
-    alignment?: FlexAlignType;
+    alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     secondaryColor?: string;
     variant?: "regular" | "capsule",
 }) {
@@ -335,7 +335,7 @@ export function GlassButton(props: {
     onPress?: () => void;
     children?: JSX.Element;
     margin?: number;
-    alignment?: FlexAlignType;
+    alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     variant: "regular" | "toolbar";
     color?: string;
 }) {
@@ -359,78 +359,81 @@ export function GlassButton(props: {
     return (
         <>
             {supportsGlass && props.variant === "regular" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <GlassView style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 12,
-                        backgroundColor: props?.color
-                    }} glassEffectStyle={"regular"}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
-                            {props.children}
-                        </Pressable>
-                    </GlassView>
-                </Animated.View>
-            }
-            {!supportsGlass && props.variant === "regular" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <BlurView intensity={16} style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 12,
-                        overflow: 'hidden',
-                        borderColor: 'rgba(59, 59, 59, 0.5)',
-                        borderWidth: dim.width < 450 ? 1.6 : 3.2,
-                        backgroundColor: props?.color
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
                     }}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                        <GlassView style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 12,
+                            backgroundColor: props?.color
+                        }} glassEffectStyle={"regular"}>
                             {props.children}
-                        </Pressable>
-                    </BlurView>
-                </Animated.View>
+                        </GlassView>
+                    </Animated.View >
+                </Pressable>
             }
-            {supportsGlass && props.variant === "toolbar" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <GlassView style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 999,
-                        backgroundColor: props?.color
-                    }} glassEffectStyle={"regular"}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+            {
+                !supportsGlass && props.variant === "regular" &&
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
+                    }}>
+                        <BlurView intensity={16} style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 12,
+                            overflow: 'hidden',
+                            borderColor: 'rgba(59, 59, 59, 0.5)',
+                            borderWidth: dim.width < 450 ? 1.6 : 3.2,
+                            backgroundColor: props?.color
+                        }}>
                             {props.children}
-                        </Pressable>
-                    </GlassView>
-                </Animated.View>
+                        </BlurView>
+                    </Animated.View>
+                </Pressable>
             }
-            {!supportsGlass && props.variant === "toolbar" &&
-                <Animated.View style={{
-                    transform: [{ scale: scale }],
-                }}>
-                    <BlurView style={{
-                        padding: 8,
-                        margin: props.margin,
-                        alignSelf: props.alignment,
-                        borderRadius: 999,
-                        overflow: 'hidden',
-                        borderColor: 'rgba(59, 59, 59, 0.5)',
-                        borderWidth: dim.width < 450 ? 1.6 : 3.2,
-                        backgroundColor: props?.color
-                    }} intensity={16}>
-                        <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+            {
+                supportsGlass && props.variant === "toolbar" &&
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
+                    }}>
+                        <GlassView style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 999,
+                            backgroundColor: props?.color
+                        }} glassEffectStyle={"regular"}>
                             {props.children}
-                        </Pressable>
-                    </BlurView>
-                </Animated.View>
+                        </GlassView>
+                    </Animated.View >
+                </Pressable >
+            }
+            {
+                !supportsGlass && props.variant === "toolbar" &&
+                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                    <Animated.View style={{
+                        transform: [{ scale: scale }],
+                    }}>
+                        <BlurView style={{
+                            padding: 8,
+                            margin: props.margin,
+                            alignSelf: props.alignment,
+                            borderRadius: 999,
+                            overflow: 'hidden',
+                            borderColor: 'rgba(59, 59, 59, 0.5)',
+                            borderWidth: dim.width < 450 ? 1.6 : 3.2,
+                            backgroundColor: props?.color
+                        }} intensity={16}>
+                            {props.children}
+                        </BlurView>
+                    </Animated.View>
+                </Pressable>
             }
         </>
     )
@@ -569,7 +572,7 @@ export default function ColorPicker({ setColor, visible, setVisible }: { setColo
 
 # components/DataViews.tsx
 ```tsx
-import { Dimensions, FlexAlignType, View, FlatList, useColorScheme } from "react-native";
+import { Dimensions, View, FlatList, useColorScheme } from "react-native";
 import { ReactNode } from "react";
 import { Paragraph } from "./RichText";
 import { themes } from "./constants/themes";
@@ -577,7 +580,7 @@ import { themes } from "./constants/themes";
 type ListProps<ITEM> = {
   data: ITEM[];
   renderItem: (i: ITEM) => ReactNode;
-  alignment?: FlexAlignType;
+  alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
   margin?: number;
   color?: string;
 };
@@ -615,7 +618,7 @@ export function List<ITEM extends Object>({ data, renderItem, alignment, margin,
   );
 };
 
-export function Table<T extends Object>({ data, margin, alignment, color }: { data: T[], margin?: number, alignment?: FlexAlignType; color?: string; }) {
+export function Table<T extends Object>({ data, margin, alignment, color }: { data: T[], margin?: number, alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined; color?: string; }) {
   if (data?.length === 0) return;
   const keys = Object.keys(data[0]);
   const colorScheme = useColorScheme();
@@ -1004,7 +1007,6 @@ export function DatePicker({
                         setSelectedDay(day);
                         setDay(day);
                       }}
-                      android_ripple={null}
                       style={({ pressed }) => ({
                         width: 40,
                         height: 40,
@@ -1110,7 +1112,7 @@ import { Ionicons } from "@expo/vector-icons";
 import NativeSlider from "@react-native-community/slider";
 import * as Haptics from "expo-haptics";
 import { useRef } from "react";
-import { Animated, Dimensions, FlexAlignType, Pressable, TextInput, View } from "react-native";
+import { Animated, Dimensions, Pressable, View, TextInput } from "react-native";
 import { themes } from "./constants/themes";
 import { Paragraph } from "./RichText";
 import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
@@ -1119,7 +1121,7 @@ import { BlurView } from "expo-blur";
 const dim = Dimensions.get("window");
 const supportsGlass = isLiquidGlassAvailable();
 
-export function TextField({ placeholder, alignment, width, color, security, value, onChange, margin }: { alignment?: FlexAlignType, color?: string, width?: number, security?: boolean, value?: string, onChange?: (i: string) => void, margin?: number, placeholder?: string }) {
+export function TextField({ placeholder, alignment, width, color, security, value, onChange, margin }: { alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined, color?: string, width?: number, security?: boolean, value?: string, onChange?: (i: string) => void, margin?: number, placeholder?: string }) {
   return (
     <>
       {supportsGlass ?
@@ -1187,7 +1189,7 @@ export function Checkbox({
   value?: boolean;
   onChange?: () => void;
   margin?: number;
-  alignment?: FlexAlignType;
+  alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
 }) {
   const scale = useRef(new Animated.Value(1)).current;
   const handlePress = async () => {
@@ -1254,7 +1256,7 @@ export function Slider({
 
 export function Stepper(props: {
   margin?: number;
-  alignment?: FlexAlignType;
+  alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
   value: number;
   setValue: React.Dispatch<React.SetStateAction<number>>;
   label?: string;
@@ -1493,7 +1495,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
 import * as Haptics from "expo-haptics";
 import { useRef, useState } from "react";
-import { Animated, FlexAlignType, Pressable, ScrollView, View } from "react-native";
+import { Animated, Pressable, ScrollView, ScrollViewInstance, View } from "react-native";
 import { GlassButton } from "./Button";
 import { themes } from "./constants/themes";
 import Menu from "./Menu";
@@ -1506,7 +1508,7 @@ export default function Picker(props: {
     options: string[];
     setOption: (i: string) => void;
     margin?: number;
-    alignment?: FlexAlignType;
+    alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     variant: "segmented" | "menu" | "wheel";
     option: string;
     wheelWidth?: number;
@@ -1514,7 +1516,7 @@ export default function Picker(props: {
     const scale = useRef(new Animated.Value(1)).current;
     const [visible, setVisible] = useState<boolean>(false);
     const left = useRef(new Animated.Value(0)).current;
-    const wheelRef = useRef<ScrollView>(null);
+    const wheelRef = useRef<ScrollViewInstance | null>(null);
     const wheelWidth = props.wheelWidth ?? 240;
 
     return (

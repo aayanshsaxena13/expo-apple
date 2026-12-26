@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import NativeSlider from "@react-native-community/slider";
 import * as Haptics from "expo-haptics";
 import { useRef } from "react";
-import { Animated, Dimensions, FlexAlignType, Pressable, TextInput, View } from "react-native";
+import { Animated, Dimensions, Pressable, View, TextInput } from "react-native";
 import { themes } from "./constants/themes";
 import { Paragraph } from "./RichText";
 import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
@@ -11,7 +11,7 @@ import { BlurView } from "expo-blur";
 const dim = Dimensions.get("window");
 const supportsGlass = isLiquidGlassAvailable();
 
-export function TextField({ placeholder, alignment, width, color, security, value, onChange, margin }: { alignment?: FlexAlignType, color?: string, width?: number, security?: boolean, value?: string, onChange?: (i: string) => void, margin?: number, placeholder?: string }) {
+export function TextField({ placeholder, alignment, width, color, security, value, onChange, margin }: { alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined, color?: string, width?: number, security?: boolean, value?: string, onChange?: (i: string) => void, margin?: number, placeholder?: string }) {
   return (
     <>
       {supportsGlass ?
@@ -79,7 +79,7 @@ export function Checkbox({
   value?: boolean;
   onChange?: () => void;
   margin?: number;
-  alignment?: FlexAlignType;
+  alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
 }) {
   const scale = useRef(new Animated.Value(1)).current;
   const handlePress = async () => {
@@ -146,7 +146,7 @@ export function Slider({
 
 export function Stepper(props: {
   margin?: number;
-  alignment?: FlexAlignType;
+  alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
   value: number;
   setValue: React.Dispatch<React.SetStateAction<number>>;
   label?: string;

@@ -334,7 +334,6 @@ export function DatePicker({
                         setSelectedDay(day);
                         setDay(day);
                       }}
-                      android_ripple={null}
                       style={({ pressed }) => ({
                         width: 40,
                         height: 40,
