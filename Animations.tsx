@@ -1,5 +1,6 @@
-import { Animated, Dimensions, Easing } from "react-native";
-import { useEffect, useRef } from "react";
+import { Animated, Dimensions, Easing, View, type ViewStyle } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Header } from "./RichText";
 
 const dim = Dimensions.get("window");
 
@@ -44,84 +45,75 @@ export function BouncyView(props: {
     )
 }
 
-export function ScaledView(props: {
-    children?: React.JSX.Element;
+export function TypewriterEffect({ text, speed = 80, margin, alignment, color, cursorColor }: {
+    text: string;
+    speed?: number;
+    margin?: number;
+    alignment?: ViewStyle['alignSelf'];
+    color?: string;
+    cursorColor: string;
 }) {
+    const [displayedText, setDisplayedText] = useState<string>("");
+    const indexRef = useRef(0);
+    const timerRef = useRef<ReturnType<typeof setInterval>>(null);
     const scale = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
-        const scaleIn = Animated.timing(scale, {
-            toValue: dim.width < 450 ? 1.12 : 1.20,
-            easing: Easing.inOut(Easing.quad),
-            duration: 600,
-            useNativeDriver: true,
-        });
+        setDisplayedText("");
+        indexRef.current = 0;
 
-        const scaleOut = Animated.timing(scale, {
-            toValue: 1.00,
-            easing: Easing.inOut(Easing.quad),
-            duration: 600,
-            useNativeDriver: true,
-        });
-        const animLoop = Animated.loop(
-            Animated.sequence([
-                scaleIn,
-                scaleOut
-            ]),
-        );
+        timerRef.current = setInterval(() => {
+            if (indexRef.current >= text.length) {
+                if (timerRef.current) clearInterval(timerRef.current);
+                return;
+            }
 
-        animLoop.start();
+            const nextChar = text[indexRef.current];
+            indexRef.current += 1;
+
+            setDisplayedText(prev => prev + nextChar);
+        }, speed);
 
         return () => {
-            animLoop.stop();
+            if (!timerRef.current) return;
+            clearInterval(timerRef.current);
         };
-    }, []);
-    return (
-        <Animated.View style={{
-            transform: [{ scale: scale }]
-        }}>
-            {props.children}
-        </Animated.View>
-    )
-}
-
-export function MovingView(props: {
-    children?: React.JSX.Element;
-}) {
-    const x = useRef(new Animated.Value(0)).current;
+    }, [text, speed]);
 
     useEffect(() => {
-        const scaleIn = Animated.timing(x, {
-            toValue: dim.width < 450 ? 402 : 1000,
-            duration: 2400,
-            easing: Easing.inOut(Easing.quad),
-            useNativeDriver: true,
-        });
+        const interval = setInterval(() => {
+            Animated.loop(
+                Animated.sequence([
+                    Animated.spring(scale, {
+                        toValue: 1,
+                        useNativeDriver: true
+                    }),
+                    Animated.spring(scale, {
+                        toValue: 0,
+                        useNativeDriver: true
+                    }),
+                ])
+            ).start();
+        }, 120);
 
-        const scaleOut = Animated.timing(x, {
-            toValue: dim.width < 450 ? -402 : -1000,
-            easing: Easing.inOut(Easing.quad),
-            duration: 2400,
-            useNativeDriver: true,
-        });
-        const animLoop = Animated.loop(
-            Animated.sequence([
-                scaleIn,
-                scaleOut
-            ]),
-        );
-
-        animLoop.start();
-
-        return () => {
-            animLoop.stop();
-        };
+        return () => clearInterval(interval);
     }, []);
+
     return (
-        <Animated.View style={{
-            transform: [{ translateX: x }]
+        <View style={{
+            flexDirection: "row",
+            gap: 8,
+            margin,
+            alignSelf: alignment
         }}>
-            {props.children}
-        </Animated.View>
-    )
+            <Header margin={0} color={color}>{displayedText}</Header>
+            <Animated.View style={{
+                width: 24,
+                height: 24,
+                borderRadius: 999,
+                backgroundColor: cursorColor,
+                transform: [{ scale }]
+            }} />
+        </View>
+    );
 }
