@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import NativeSlider from "@react-native-community/slider";
 import * as Haptics from "expo-haptics";
-import { useRef } from "react";
+import { JSX, useRef } from "react";
 import { Animated, Dimensions, Pressable, View, TextInput } from "react-native";
 import { themes } from "./constants/themes";
 import { Paragraph } from "./RichText";
@@ -11,17 +11,44 @@ import { BlurView } from "expo-blur";
 const dim = Dimensions.get("window");
 const supportsGlass = isLiquidGlassAvailable();
 
-export function TextField({ placeholder, alignment, width, color, security, value, onChange, margin }: { alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined, color?: string, width?: number, security?: boolean, value?: string, onChange?: (i: string) => void, margin?: number, placeholder?: string }) {
+export function TextField({ placeholder, variant = "squircle", alignment, width, color, security, value, onChange, margin, contentAfter, contentBefore }: { alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined, color?: string, width?: number, security?: boolean, value: string, onChange: (i: string) => void, margin?: number, placeholder?: string, variant?: "squircle" | "circle", contentBefore?: JSX.Element, contentAfter?: JSX.Element }) {
   return (
     <>
       {supportsGlass ?
-        <GlassView
+        value.length === 0 ? <GlassView
           glassEffectStyle={"clear"}
           style={{
+            flexDirection: "row",
             alignSelf: alignment,
             margin,
             padding: 8,
-            borderRadius: 12,
+            gap: 8,
+            borderRadius: variant === "squircle" ? 12 : 999,
+          }}
+        >
+          {contentBefore}
+          <TextInput
+            placeholder={placeholder}
+            defaultValue={value}
+            onChangeText={onChange}
+            style={{
+              color: color ? color : "white",
+              fontWeight: 700,
+              fontSize: 16,
+              overflow: "hidden",
+              width
+            }}
+            secureTextEntry={security}
+          />
+          {contentAfter}
+        </GlassView> : <GlassView
+          glassEffectStyle={"clear"}
+          style={{
+            flexDirection: "column",
+            alignSelf: alignment,
+            margin,
+            padding: 8,
+            borderRadius: variant === "squircle" ? 12 : 999,
           }}
         >
           <TextInput
@@ -31,40 +58,87 @@ export function TextField({ placeholder, alignment, width, color, security, valu
             style={{
               color: color ? color : "white",
               fontWeight: 700,
+              padding: (contentBefore || contentAfter) && 8,
               fontSize: 16,
               overflow: "hidden",
               width
             }}
             secureTextEntry={security}
           />
-        </GlassView> :
-        <BlurView
-          intensity={16}
-          style={{
-            borderColor: "rgba(59, 59, 59, 0.5)",
-            borderWidth: dim.width < 450 ? 1.6 : 3.2,
-            margin,
-            padding: 8,
-            alignSelf: alignment,
-            borderRadius: 12,
-            overflow: "hidden"
+          <View style={{
+            flexDirection: "row",
+            justifyContent: "space-between"
           }}>
-          <TextInput
-            placeholder={placeholder}
-            defaultValue={value}
-            onChangeText={onChange}
+            {contentBefore}
+            {contentAfter}
+          </View>
+        </GlassView> :
+        value.length === 0 ?
+          <BlurView
+            intensity={16}
             style={{
-              color: color ? color : "white",
-              fontWeight: 700,
-              fontSize: 16,
-              overflow: "hidden",
-              padding: 0,
-              includeFontPadding: false,
-              width
-            }}
-            secureTextEntry={security}
-          />
-        </BlurView>
+              flexDirection: "row",
+              borderColor: "rgba(59, 59, 59, 0.5)",
+              borderWidth: dim.width < 450 ? 1.6 : 3.2,
+              margin,
+              padding: 8,
+              gap: 8,
+              alignSelf: alignment,
+              borderRadius: variant === "squircle" ? 12 : 999,
+              overflow: "hidden"
+            }}>
+            {contentBefore}
+            <TextInput
+              placeholder={placeholder}
+              defaultValue={value}
+              onChangeText={onChange}
+              style={{
+                color: color ? color : "white",
+                fontWeight: 700,
+                fontSize: 16,
+                overflow: "hidden",
+                padding: 0,
+                includeFontPadding: false,
+                width
+              }}
+              secureTextEntry={security}
+            />
+            {contentAfter}
+          </BlurView> : <BlurView
+            intensity={16}
+            style={{
+              flexDirection: "column",
+              borderColor: "rgba(59, 59, 59, 0.5)",
+              borderWidth: dim.width < 450 ? 1.6 : 3.2,
+              margin,
+              padding: 8,
+              alignSelf: alignment,
+              borderRadius: variant === "squircle" ? 12 : 999,
+              overflow: "hidden"
+            }}>
+            <TextInput
+              placeholder={placeholder}
+              defaultValue={value}
+              onChangeText={onChange}
+              style={{
+                color: color ? color : "white",
+                fontWeight: 700,
+                fontSize: 16,
+                overflow: "hidden",
+                padding: (contentBefore || contentAfter) && 8,
+                includeFontPadding: false,
+                width
+              }}
+              secureTextEntry={security}
+            />
+            <View style={{
+              flexDirection: "row",
+              justifyContent: "space-between"
+            }}>
+              {contentBefore}
+              {contentAfter}
+            </View>
+          </BlurView>
       }
     </>
   );

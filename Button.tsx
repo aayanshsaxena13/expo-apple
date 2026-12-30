@@ -12,6 +12,7 @@ export function Button(props: {
     children?: string;
     color?: string;
     margin?: number;
+    disabled?: boolean;
     alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     secondaryColor?: string;
     variant?: "regular" | "capsule",
@@ -22,7 +23,7 @@ export function Button(props: {
                 <Pressable onPress={props.onPress} style={({ pressed }) => [{
                     alignSelf: props.alignment,
                     margin: props.margin,
-                    backgroundColor: !pressed ? props.color : props.secondaryColor,
+                    backgroundColor: !pressed ? props.color : !props.disabled ? props.secondaryColor : props.secondaryColor,
                     opacity: !pressed ? 1 : 0.75,
                     padding: 8,
                     borderRadius: 12,
@@ -36,7 +37,7 @@ export function Button(props: {
                     padding: 8,
                     alignSelf: props.alignment,
                     margin: props.margin,
-                    backgroundColor: !pressed ? "rgba(36, 36, 36, 0.2)" : "rgba(72, 72, 72, 0.2)",
+                    backgroundColor: !pressed ? "rgba(36, 36, 36, 0.2)" : !props.disabled ? "rgba(72, 72, 72, 0.2)" : "rgba(72, 72, 72, 0.2)",
                 }]} onPress={props.onPress}>
                     <Paragraph color={props.color} alignment={"center"}>{props.children}</Paragraph>
                 </Pressable>
@@ -49,6 +50,7 @@ export function GlassButton(props: {
     onPress?: () => void;
     children?: JSX.Element;
     margin?: number;
+    disabled?: boolean;
     alignment?: "auto" | "flex-start" | "flex-end" | "center" | "stretch" | "baseline" | undefined;
     variant: "regular" | "toolbar";
     color?: string;
@@ -73,7 +75,7 @@ export function GlassButton(props: {
     return (
         <>
             {supportsGlass && props.variant === "regular" &&
-                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                <Pressable disabled={props.disabled} onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
                     <Animated.View style={{
                         transform: [{ scale: scale }],
                     }}>
@@ -83,7 +85,7 @@ export function GlassButton(props: {
                             alignSelf: props.alignment,
                             borderRadius: 12,
                             backgroundColor: props?.color
-                        }} glassEffectStyle={"regular"}>
+                        }} glassEffectStyle={props.disabled ? "clear" : "regular"}>
                             {props.children}
                         </GlassView>
                     </Animated.View >
@@ -91,7 +93,7 @@ export function GlassButton(props: {
             }
             {
                 !supportsGlass && props.variant === "regular" &&
-                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                <Pressable disabled={props.disabled} onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
                     <Animated.View style={{
                         transform: [{ scale: scale }],
                     }}>
@@ -112,7 +114,7 @@ export function GlassButton(props: {
             }
             {
                 supportsGlass && props.variant === "toolbar" &&
-                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                <Pressable disabled={props.disabled} onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
                     <Animated.View style={{
                         transform: [{ scale: scale }],
                     }}>
@@ -122,7 +124,7 @@ export function GlassButton(props: {
                             alignSelf: props.alignment,
                             borderRadius: 999,
                             backgroundColor: props?.color
-                        }} glassEffectStyle={"regular"}>
+                        }} glassEffectStyle={props.disabled ? "clear" : "regular"}>
                             {props.children}
                         </GlassView>
                     </Animated.View >
@@ -130,7 +132,7 @@ export function GlassButton(props: {
             }
             {
                 !supportsGlass && props.variant === "toolbar" &&
-                <Pressable onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
+                <Pressable disabled={props.disabled} onLongPress={() => onLongPress.start()} onPressIn={() => onPressIn.start()} onPressOut={() => onPressOut.start()} onPress={props.onPress}>
                     <Animated.View style={{
                         transform: [{ scale: scale }],
                     }}>
